@@ -12,19 +12,18 @@ runExampleSession = do
   putStrLn "== Delegated sample =="
   runFor plainRef plainValue
   where
-    context = DebugContext { dcFrame = "main", dcPath = ["watch"] }
     timestampRef = NamedVar "timestamp"
     plainRef = NamedVar "plain"
     timestampValue = Timestamp 2024 8 16
     plainValue = PlainValue "plain-token"
 
     runFor ref value = do
-      let valueRes = ReplyVarValue ref (debugValue context ref value)
+      let valueRes = ReplyVarValue ref (debugValue value)
       renderResponse valueRes
       case valueRes of
         ReplyVarValue _ varVal
           | varExpandable varVal -> do
-              let fieldsRes = ReplyVarFields ref (debugFields context ref value)
+              let fieldsRes = ReplyVarFields ref (debugFields value)
               renderResponse fieldsRes
           | otherwise -> pure ()
         _ -> pure ()

@@ -1,6 +1,5 @@
 module Class
-  ( DebugContext(..)
-  , Debuggee(..)
+  ( Debuggee(..)
   , VarRef(..)
   , VarValue(..)
   , VarFields(..)
@@ -13,17 +12,11 @@ module Class
 
 import Protocol 
 
--- | Passed to the debuggee every time the debugger inspects a value.
-data DebugContext = DebugContext
-  { dcFrame :: String
-  , dcPath :: [String]
-  } deriving (Eq, Show)
-
 -- | Anything that can respond to debugger requests for either the inline
 -- value or the expanded fields.
 class Debuggee a where
-  debugValue :: DebugContext -> VarRef -> a -> VarValue
-  debugFields :: DebugContext -> VarRef -> a -> VarFields
+  debugValue :: a -> VarValue
+  debugFields :: a -> VarFields
 
 varValue :: String -> Bool -> VarValue
 varValue = VarValue

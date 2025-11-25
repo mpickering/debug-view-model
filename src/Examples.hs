@@ -9,9 +9,9 @@ data Timestamp = Timestamp
   } deriving (Eq, Show)
 
 instance Debuggee Timestamp where
-  debugValue _ctx _var ts =
+  debugValue ts =
     varValue (format ts) True
-  debugFields _ctx _var (Timestamp y m d) =
+  debugFields (Timestamp y m d) =
     fields
       [ ("year", delegateField "y" y)
       , ("month", delegateField "m" m)
@@ -21,9 +21,9 @@ instance Debuggee Timestamp where
 newtype PlainValue = PlainValue { plainToken :: String }
 
 instance Debuggee PlainValue where
-  debugValue _ctx _var (PlainValue token) =
+  debugValue (PlainValue token) =
     varValue ("<custom summary for " ++ token ++ ">") True
-  debugFields _ctx _var (PlainValue token) =
+  debugFields (PlainValue token) =
     fields
       [ ("raw", delegateField "token" token)
       ]
