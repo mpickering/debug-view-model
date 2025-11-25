@@ -1,0 +1,22 @@
+cabal-version:   3.14
+name:            cmd-dsl-test
+version:         0.1.0.0
+license:         NONE
+author:          Matthew Pickering
+maintainer:      matthew@well-typed.com
+build-type:      Simple
+extra-doc-files: CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+executable cmd-dsl-test
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base ^>=4.20.0.0
+    hs-source-dirs:   app, src
+    other-modules:    Session
+                   , Protocol
+                   , Examples
+                   , Class
+    default-language: Haskell2010
